@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7faff" />
+<title>Power Play OS</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+</head><body><div class="app-shell">
+<header class="topbar"><div><p class="eyebrow">Opportunity Portfolio</p><h1>Power Play OS</h1></div><button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button></header>
+<main>
+<section id="dashboard" class="view active">
+<p class="eyebrow">Today · <span id="todayDate"></span></p>
+<section class="hero-card"><h2 id="greeting">Good morning, Rob.</h2><p class="muted">Which opportunity deserves the next swing?</p><button id="newOppBtn" class="primary-btn" type="button">New Opportunity</button><div class="summary-list" id="oppCards"></div></section>
+<section class="panel"><div class="panel-head"><h3>7-Day Power</h3><span id="trendLabel" class="mini-badge">Building signal</span></div><div id="weekBars" class="trend"></div></section>
+<section class="panel"><div class="panel-head"><h3>Today’s inputs</h3><span id="entryCount" class="muted small">0 entries</span></div><div id="todayEntries" class="entry-list"></div></section>
+</section>
+
+<section id="opportunity" class="view">
+<div class="domain-title"><span style="color:var(--blue)">Active Brief</span><h2 id="oppName">Opportunity</h2></div>
+<section class="hero-card"><p class="muted">Status: <strong id="oppStatus">Emerging</strong></p><div class="opp-stats"><div><strong id="oppEvidence">0</strong><span>Evidence</span></div><div><strong id="oppTotal">0</strong><span>Total Inputs</span></div></div><button id="briefBtn" class="primary-btn" type="button">Generate Brief</button><div class="summary-list" id="sectionCards"></div></section>
+</section>
+
+<section id="capture" class="view">
+<div class="domain-title"><span style="color:var(--blue)">Capture</span><h2>Add input</h2></div>
+<div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+<form class="quick-form" data-section="capture"><textarea placeholder="Add a problem, audience note, evidence, opportunity angle, or next action..." required></textarea><input id="captureType" type="hidden" name="section" value="evidence" />
+<div class="type-grid"><button class="type-option" data-type="problem" type="button">!<span>Problem</span></button><button class="type-option" data-type="audience" type="button">◌<span>Audience</span></button><button class="type-option active" data-type="evidence" type="button">★<span>Evidence</span></button><button class="type-option" data-type="opportunity" type="button">◆<span>Opportunity</span></button><button class="type-option" data-type="action" type="button">↗<span>Action</span></button></div>
+<button class="primary-btn" type="submit">Save Input</button></form>
+</section>
+
+
+      <section id="problem" class="view domain-view" data-section="problem">
+        <div class="domain-title"><span>What hurts</span><h2>Problem</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card problem-accent"><div><div class="metric-label">Current brief</div><div class="metric-value" id="problemMetric">0 entries</div><p class="muted small" id="problemSub">Not logged</p></div><div class="ring"><span id="problemScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-section="problem"><textarea placeholder="What is happening? What pain, friction, or root cause is visible?" required></textarea><button class="primary-btn" type="submit">Save Problem</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="problem"></div><h3>Problem Ledger</h3><div class="domain-entries"></div>
+      </section>
+
+      <section id="audience" class="view domain-view" data-section="audience">
+        <div class="domain-title"><span>Who cares</span><h2>Audience</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card audience-accent"><div><div class="metric-label">Current brief</div><div class="metric-value" id="audienceMetric">0 entries</div><p class="muted small" id="audienceSub">Not logged</p></div><div class="ring"><span id="audienceScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-section="audience"><textarea placeholder="Who experiences this? Who buys, uses, champions, or suffers from it?" required></textarea><button class="primary-btn" type="submit">Save Audience</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="audience"></div><h3>Audience Ledger</h3><div class="domain-entries"></div>
+      </section>
+
+      <section id="evidence" class="view domain-view" data-section="evidence">
+        <div class="domain-title"><span>Proof</span><h2>Evidence ⭐</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card evidence-accent"><div><div class="metric-label">Current brief</div><div class="metric-value" id="evidenceMetric">0 entries</div><p class="muted small" id="evidenceSub">Not logged</p></div><div class="ring"><span id="evidenceScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-section="evidence"><textarea placeholder="What proof exists? Observation, quote, behavior, repeated request, usage signal, spend." required></textarea><button class="primary-btn" type="submit">Save Evidence</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="evidence"></div><h3>Evidence Ledger</h3><div class="domain-entries"></div>
+      </section>
+
+      <section id="opportunity" class="view domain-view" data-section="opportunity">
+        <div class="domain-title"><span>Why it matters</span><h2>Opportunity</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card opportunity-accent"><div><div class="metric-label">Current brief</div><div class="metric-value" id="opportunityMetric">0 entries</div><p class="muted small" id="opportunitySub">Not logged</p></div><div class="ring"><span id="opportunityScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-section="opportunity"><textarea placeholder="Why might this be commercially or strategically meaningful?" required></textarea><button class="primary-btn" type="submit">Save Opportunity</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="opportunity"></div><h3>Opportunity Ledger</h3><div class="domain-entries"></div>
+      </section>
+
+      <section id="action" class="view domain-view" data-section="action">
+        <div class="domain-title"><span>Next move</span><h2>Action</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card action-accent"><div><div class="metric-label">Current brief</div><div class="metric-value" id="actionMetric">0 entries</div><p class="muted small" id="actionSub">Not logged</p></div><div class="ring"><span id="actionScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-section="action"><textarea placeholder="What should happen next? Interview, research, prototype, package, pitch." required></textarea><button class="primary-btn" type="submit">Save Action</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="action"></div><h3>Action Ledger</h3><div class="domain-entries"></div>
+      </section>
+
+<section id="settings" class="view">
+<div class="domain-title"><span style="color:var(--blue)">Control</span><h2>More</h2></div>
+<section class="panel"><h3>Data</h3><div class="settings-actions"><button id="exportBtn">Export JSON</button><label class="file-btn">Import JSON<input id="importFile" type="file" accept="application/json" hidden /></label><button id="clearBtn" class="danger">Clear All</button></div><p class="muted small">All opportunities are stored locally on this device.</p></section>
+<section class="panel"><h3>Product frame</h3><p class="muted">Power Play OS converts problem evidence into decision-ready opportunity briefs.</p></section>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Primary navigation">
+<button class="nav-btn active" data-view="dashboard">⌂<span>Home</span></button>
+<button class="nav-btn" data-view="opportunity">♟<span>Brief</span></button>
+<button class="nav-btn" data-view="capture">＋<span>Capture</span></button>
+<button class="nav-btn" data-view="evidence">★<span>Evidence</span></button>
+<button class="nav-btn" data-view="action">↗<span>Action</span></button>
+<button class="nav-btn" data-view="settings">☰<span>More</span></button>
+</nav></div><script src="app.js"></script></body></html>
